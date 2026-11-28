@@ -171,7 +171,7 @@ public void loop() {
 * both motors work to rotate the robot. Combinations of these inputs can be used to create
 * more complex maneuvers.
 */
-arcadeDrive(gamepad1.left_stick_x,gamepad1.left_stick_y, gamepad1.right_stick_y);
+arcadeDrive(gamepad1.left_stick_x,gamepad1.left_stick_y, gamepad1.right_stick_x);
 
 /*
 * Set the intake power variable to equal the right trigger, minus the left trigger.
