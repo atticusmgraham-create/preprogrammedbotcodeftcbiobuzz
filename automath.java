@@ -85,10 +85,12 @@ double kpvelocityB=0.0;
 double tauB=0.0;
 double kppositionC=0.0;
 double kpvelocityC=0.0;
-double targetpos=500/TICKS_PER_METER;
-double targetposA=-500/TICKS_PER_METER;
-double targetposB=0.05*TICKS_PER_METER;
-double targetposAB=-0.05*TICKS_PER_METER;
+double targetpos=-500/TICKS_PER_METER;
+double targetposA=500/TICKS_PER_METER;
+double targetposB=-500/TICKS_PER_METER;
+double targetposAB=500/TICKS_PER_METER;
+double targetposBC=-1000/TICKS_PER_METER;
+double targetposABC=1000/TICKS_PER_METER;
 double tauC=0.0;
 double kppositionD=0.0;
 double kpvelocityD=0.0;
@@ -200,13 +202,13 @@ public void start() {
 @Override
 public void loop() {
 double bv = hardwareMap.voltageSensor.iterator().next().getVoltage();
-long LcurrentTicks = leftDrive.getCurrentPosition()/TICKS_PER_METER;
+double LcurrentTicks = leftDrive.getCurrentPosition()/TICKS_PER_METER;
 double currentTime = timer.seconds();
-long RcurrentTicks = rightDrive.getCurrentPosition()/TICKS_PER_METER;
-long LcurrentTicksA = leftDriveA.getCurrentPosition()/TICKS_PER_METER;
-long currentticksxodom=xdom.getCurrentPosition()/TICKS_PER_METER;
-long currentticksyodom=ydom.getCurrentPosition()/TICKS_PER_METER;
-long RcurrentTicksA = rightDriveA.getCurrentPosition()/TICKS_PER_METER;
+double RcurrentTicks = rightDrive.getCurrentPosition()/TICKS_PER_METER;
+double LcurrentTicksA = leftDriveA.getCurrentPosition()/TICKS_PER_METER;
+double currentticksxodom=xdom.getCurrentPosition()/TICKS_PER_METER;
+double currentticksyodom=ydom.getCurrentPosition()/TICKS_PER_METER;
+double RcurrentTicksA = rightDriveA.getCurrentPosition()/TICKS_PER_METER;
 double deltaTicksR = targetposA-RcurrentTicks;
 double deltaTicksL = targetpos-LcurrentTicks;
 double deltaTicksRA = targetpos-RcurrentTicksA;
@@ -215,37 +217,45 @@ double deltaTicksRact = RcurrentTicks-prevTicksR;
 double deltaTicksLact = LcurrentTicks-prevTicksL;
 double deltaTicksRAact = RcurrentTicksA-prevTicksRA;
 double deltaTicksLAact = LcurrentTicksA-prevTicksLA;
+double deltaTime = currentTime - prevTime;
 double manualVelocityLact = deltaTicksLact / deltaTime; // Ticks per second
 double manualVelocityRact = deltaTicksRact / deltaTime; // Ticks per second
 double manualVelocityLAact = deltaTicksLAact / deltaTime; // Ticks per second
 double manualVelocityRAact = deltaTicksRAact / deltaTime; // Ticks per second
 double deltaTicksxodom = currentticksxodom - prevticksxodom;
 double deltaTicksyodom = currentticksyodom - prevticksyodom;
-double deltaTime = currentTime - prevTime;
+
 double manualVelocityL = deltaTicksL / deltaTime; // Ticks per second
 double manualVelocityR = deltaTicksR / deltaTime; // Ticks per second
 double manualVelocityLA = deltaTicksLA / deltaTime; // Ticks per second
 double manualVelocityRA = deltaTicksRA / deltaTime; // Ticks per second
 double manualVelocityX = deltaTicksxodom / deltaTime; // Ticks per second
 double manualVelocityY= deltaTicksyodom / deltaTime; // Ticks per second
-double deltaTicksRB = targetposAB-RcurrentTicks;
+double deltaTicksRB = targetposB-RcurrentTicks;
 double deltaTicksLB = targetposB-LcurrentTicks;
-double deltaTicksRAB = targetposB-RcurrentTicksA;
+double deltaTicksRAB = targetposAB-RcurrentTicksA;
 double deltaTicksLAB = targetposAB-LcurrentTicksA;
 double manualVelocityLB = deltaTicksLB / deltaTime; // Ticks per second
 double manualVelocityRB = deltaTicksRB / deltaTime; // Ticks per second
 double manualVelocityLAB = deltaTicksLAB / deltaTime; // Ticks per second
 double manualVelocityRAB = deltaTicksRAB / deltaTime; // Ticks per second
 
-
+double deltaTicksRBC = targetposB-RcurrentTicks;
+double deltaTicksLBC = targetposB-LcurrentTicks;
+double deltaTicksRABC = targetposAB-RcurrentTicksA;
+double deltaTicksLABC = targetposAB-LcurrentTicksA;
+double manualVelocityLBC = deltaTicksLB / deltaTime; // Ticks per second
+double manualVelocityRBC = deltaTicksRB / deltaTime; // Ticks per second
+double manualVelocityLABC = deltaTicksLAB / deltaTime; // Ticks per second
+double manualVelocityRABC = deltaTicksRAB / deltaTime; // Ticks per second
 if(currentTime<5){
-//rightIntakeServo.setPower(1);
-//launch();
+  rightIntakeServo.setPower(1);
+  launch();
 }
 rightIntakeServo.setPower(0);
 launcher.setPower(0);
 
-  if(currentTime>5 && currentTime<10){
+  if(currentTime>12 && currentTime<17){
     tauA=func(deltaTicksL,2.0/3.0,1.0,1.5);
     kpposition=getkpvelandkppos(0.67,tauA,0);
     kpvelocity=getkpvelandkppos(0.67,tauA,1);
@@ -262,55 +272,97 @@ launcher.setPower(0);
     kpvelocityD=getkpvelandkppos(0.67,tauD,1);
     kpodomD=(kpvelocityD/4)-kppositionD;
 
-    pidoutput=uk(manualVelocityLact,kpposition,deltaTicksL,manualVelocityL,kpvelocity,0.67,1.0,0.0,0.07,1.00,kpodom,deltaTicksxodom,deltaTicksyodom);
-    pidoutputB=uk(manualVelocityRact,kppositionB,deltaTicksR,manualVelocityR,kpvelocityB,0.67,1.0,0.0,0.07,1.00,kpodomB,deltaTicksxodom,deltaTicksyodom);
-    pidoutputC=uk(manualVelocityLAact,kppositionC,deltaTicksLA,manualVelocityLA,kpvelocityC,0.67,1.0,0.0,0.07,1.00,kpodomC,deltaTicksxodom,deltaTicksyodom);
-    pidoutputD=uk(manualVelocityRAact,kppositionD,deltaTicksRA,manualVelocityRA,kpvelocityD,0.67,1.0,0.0,0.07,1.00,kpodomD,deltaTicksxodom,deltaTicksyodom);
+    pidoutput=uk(manualVelocityLact,kpposition,deltaTicksL,manualVelocityL,kpvelocity,0.67,0.0,0.0,0.07,1.00,kpodom,deltaTicksxodom,deltaTicksyodom);
+    pidoutputB=uk(manualVelocityRact,kppositionB,deltaTicksR,manualVelocityR,kpvelocityB,0.67,0.0,0.0,0.07,1.00,kpodomB,deltaTicksxodom,deltaTicksyodom);
+    pidoutputC=uk(manualVelocityLAact,kppositionC,deltaTicksLA,manualVelocityLA,kpvelocityC,0.67,0.0,0.0,0.07,1.00,kpodomC,deltaTicksxodom,deltaTicksyodom);
+    pidoutputD=uk(manualVelocityRAact,kppositionD,deltaTicksRA,manualVelocityRA,kpvelocityD,0.67,0.0,0.0,0.07,1.00,kpodomD,deltaTicksxodom,deltaTicksyodom);
 
-    power = Math.max(-0.3, Math.min(0.3, pidoutput / bv));  
-    powerB = Math.max(-0.3, Math.min(0.3, pidoutputB / bv));  
-    powerA = Math.max(-0.3, Math.min(0.3, pidoutputC / bv));  
-    powerC = Math.max(-0.3, Math.min(0.3, pidoutputD / bv));
+    power = Math.max(-1.0, Math.min(1.0, pidoutput / bv));  
+    powerB = Math.max(-1.0, Math.min(1.0, pidoutputB / bv));  
+    powerA = Math.max(-1.0, Math.min(1.0, pidoutputC / bv));  
+    powerC = Math.max(-1.0, Math.min(1.0, pidoutputD / bv));
     leftDrive.setPower(power);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
-  }else if(0!=0){
-    tauA=func(deltaTicksL,729.0/1000.0,1.35,2.5);
+  }else if(currentTime>6 && currentTime<11){
+    tauA=func(deltaTicksLB,729.0/1000.0,1.35,2.5);
     kpposition=getkpvelandkppos(0.4,tauA,0);
     kpvelocity=getkpvelandkppos(0.4,tauA,1);
     kpodom=(kpvelocity/4)-kpposition;
-    tauB=func(deltaTicksR,729.0/1000.0,1.35,2.5);
+    tauB=func(deltaTicksRB,729.0/1000.0,1.35,2.5);
     kppositionB=getkpvelandkppos(0.4,tauB,0);
     kpvelocityB=getkpvelandkppos(0.4,tauB,1);
-    tauC=func(deltaTicksLA,729.0/1000.0,1.35,2.5);
+    tauC=func(deltaTicksLAB,729.0/1000.0,1.35,2.5);
     kppositionC=getkpvelandkppos(0.4,tauC,0);
     kpvelocityC=getkpvelandkppos(0.4,tauC,1);
     kpodomC=(kpvelocityC/4)-kppositionC;
-    tauD=func(deltaTicksRA,729.0/1000.0,1.35,2.5);
+    tauD=func(deltaTicksRAB,729.0/1000.0,1.35,2.5);
     kppositionD=getkpvelandkppos(0.67,tauD,0);
     kpvelocityD=getkpvelandkppos(0.67,tauD,1);
     kpodomD=(kpvelocityD/4)-kppositionD;
 
-    pidoutput=uk(kpposition,deltaTicksLB,manualVelocityLB,kpvelocity,0.4,1.35,0.0,0.04,1.00,kpodom,deltaTicksxodom,deltaTicksyodom);
-    pidoutputB=uk(kppositionB,deltaTicksRB,manualVelocityRB,kpvelocityB,0.4,1.35,0.0,0.04,1.00,kpodomB,deltaTicksxodom,deltaTicksyodom);
-    pidoutputC=uk(kppositionC,deltaTicksLAB,manualVelocityLAB,kpvelocityC,0.4,1.35,0.0,0.04,1.00,kpodomC,deltaTicksxodom,deltaTicksyodom);
-    pidoutputD=uk(kppositionD,deltaTicksRAB,manualVelocityRAB,kpvelocityD,0.4,1.35,0.0,0.04,1.00,kpodomD,deltaTicksxodom,deltaTicksyodom);
+    pidoutput=uk(manualVelocityLact,kpposition,deltaTicksLB,manualVelocityLB,kpvelocity,0.4,0.0,0.0,0.04,1.35,kpodom,deltaTicksxodom,deltaTicksyodom);
+    pidoutputB=uk(manualVelocityRact,kppositionB,deltaTicksRB,manualVelocityRB,kpvelocityB,0.4,0.0,0.0,0.04,1.35,kpodomB,deltaTicksxodom,deltaTicksyodom);
+    pidoutputC=uk(manualVelocityLAact,kppositionC,deltaTicksLAB,manualVelocityLAB,kpvelocityC,0.4,0.0,0.0,0.04,1.35,kpodomC,deltaTicksxodom,deltaTicksyodom);
+    pidoutputD=uk(manualVelocityRAact,kppositionD,deltaTicksRAB,manualVelocityRAB,kpvelocityD,0.4,0.0,0.0,0.04,1.35,kpodomD,deltaTicksxodom,deltaTicksyodom);
 
-    power = Math.max(-0.3, Math.min(0.3, pidoutput / bv));  
-    powerB = Math.max(-0.3, Math.min(0.3, pidoutputB / bv));  
-    powerA = Math.max(-0.3, Math.min(0.3, pidoutputC / bv));  
-    powerC = Math.max(-0.3, Math.min(0.3, pidoutputD / bv));
+    power = Math.max(-1.0, Math.min(1.0, pidoutput / bv));  
+    powerB = Math.max(-1.0, Math.min(1.0, pidoutputB / bv));  
+    powerA = Math.max(-1.0, Math.min(1.0, pidoutputC / bv));  
+    powerC = Math.max(-1.0, Math.min(1.0, pidoutputD / bv));
 
     leftDrive.setPower(power);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
+  }else if(currentTime<23 && currentTime>18){
+    tauA=func(deltaTicksLBC,729.0/1000.0,1.35,2.5);
+    kpposition=getkpvelandkppos(0.4,tauA,0);
+    kpvelocity=getkpvelandkppos(0.4,tauA,1);
+    kpodom=(kpvelocity/4)-kpposition;
+    tauB=func(deltaTicksRBC,729.0/1000.0,1.35,2.5);
+    kppositionB=getkpvelandkppos(0.4,tauB,0);
+    kpvelocityB=getkpvelandkppos(0.4,tauB,1);
+    tauC=func(deltaTicksLABC,729.0/1000.0,1.35,2.5);
+    kppositionC=getkpvelandkppos(0.4,tauC,0);
+    kpvelocityC=getkpvelandkppos(0.4,tauC,1);
+    kpodomC=(kpvelocityC/4)-kppositionC;
+    tauD=func(deltaTicksRABC,729.0/1000.0,1.35,2.5);
+    kppositionD=getkpvelandkppos(0.67,tauD,0);
+    kpvelocityD=getkpvelandkppos(0.67,tauD,1);
+    kpodomD=(kpvelocityD/4)-kppositionD;
+
+    pidoutput=uk(manualVelocityLact,kpposition,deltaTicksLBC,manualVelocityLBC,kpvelocity,0.4,0.0,0.0,0.04,1.35,kpodom,deltaTicksxodom,deltaTicksyodom);
+    pidoutputB=uk(manualVelocityRact,kppositionB,deltaTicksRBC,manualVelocityRBC,kpvelocityB,0.4,0.0,0.0,0.04,1.35,kpodomB,deltaTicksxodom,deltaTicksyodom);
+    pidoutputC=uk(manualVelocityLAact,kppositionC,deltaTicksLABC,manualVelocityLABC,kpvelocityC,0.4,0.0,0.0,0.04,1.35,kpodomC,deltaTicksxodom,deltaTicksyodom);
+    pidoutputD=uk(manualVelocityRAact,kppositionD,deltaTicksRABC,manualVelocityRABC,kpvelocityD,0.4,0.0,0.0,0.04,1.35,kpodomD,deltaTicksxodom,deltaTicksyodom);
+
+    power = Math.max(-1.0, Math.min(1.0, pidoutput / bv));  
+    powerB = Math.max(-1.0, Math.min(1.0, pidoutputB / bv));  
+    powerA = Math.max(-1.0, Math.min(1.0, pidoutputC / bv));  
+    powerC = Math.max(-1.0, Math.min(1.0, pidoutputD / bv));
+
+    leftDrive.setPower(power);
+    leftDriveA.setPower(powerA);
+    rightDrive.setPower(powerB);
+    rightDriveA.setPower(powerC);    
   }else{
-    leftDrive.setPower(0);
-    leftDriveA.setPower(0);
-    rightDrive.setPower(0);
-    rightDriveA.setPower(0);
+
+    leftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+    rightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+ 
+    leftDriveA.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+    rightDriveA.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+    leftDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    rightDrive.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    leftDriveA.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    rightDriveA.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+    leftDriveA.setZeroPowerBehavior(BRAKE);
+    rightDriveA.setZeroPowerBehavior(BRAKE);
+    leftDrive.setZeroPowerBehavior(BRAKE);
+    rightDrive.setZeroPowerBehavior(BRAKE);
+
   }
   prevTicksL = LcurrentTicks;
   prevTicksR = RcurrentTicks;
