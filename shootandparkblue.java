@@ -250,10 +250,10 @@ double manualVelocityRB = deltaTicksRB / deltaTime; // Ticks per second
 double manualVelocityLAB = deltaTicksLAB / deltaTime; // Ticks per second
 double manualVelocityRAB = deltaTicksRAB / deltaTime; // Ticks per second
 
-double deltaTicksRBC = targetposB-RcurrentTicks;
-double deltaTicksLBC = targetposB-LcurrentTicks;
-double deltaTicksRABC = targetposAB-RcurrentTicksA;
-double deltaTicksLABC = targetposAB-LcurrentTicksA;
+double deltaTicksRBC = targetposBC-RcurrentTicks;
+double deltaTicksLBC = targetposBC-LcurrentTicks;
+double deltaTicksRABC = targetposABC-RcurrentTicksA;
+double deltaTicksLABC = targetposABC-LcurrentTicksA;
 double manualVelocityLBC = deltaTicksLB / deltaTime; // Ticks per second
 double manualVelocityRBC = deltaTicksRB / deltaTime; // Ticks per second
 double manualVelocityLABC = deltaTicksLAB / deltaTime; // Ticks per second
