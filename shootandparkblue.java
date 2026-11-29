@@ -258,14 +258,14 @@ double manualVelocityLBC = deltaTicksLBC / deltaTime; // Ticks per second
 double manualVelocityRBC = deltaTicksRBC / deltaTime; // Ticks per second
 double manualVelocityLABC = deltaTicksLABC / deltaTime; // Ticks per second
 double manualVelocityRABC = deltaTicksRABC / deltaTime; // Ticks per second
-if(currentTime<6){
+if(currentTime<5){
   rightIntakeServo.setPower(1);
   launch();
 }
-rightIntakeServo.setPower(0);
+
 launcher.setPower(0);
 
-  if(currentTime>12 && currentTime<17){
+  if(currentTime>12 && currentTime<16){
     tauA=func(deltaTicksL,2.0/3.0,1.0,1.5);
     kpposition=getkpvelandkppos(0.67,tauA,0);
     kpvelocity=getkpvelandkppos(0.67,tauA,1);
@@ -295,7 +295,9 @@ launcher.setPower(0);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
-  }else if(currentTime>6 && currentTime<11){
+  }else if(currentTime>5 && currentTime<11){
+
+    rightIntakeServo.setPower(0);
     tauA=func(deltaTicksLB,729.0/1000.0,1.35,2.5);
     kpposition=getkpvelandkppos(0.4,tauA,0);
     kpvelocity=getkpvelandkppos(0.4,tauA,1);
@@ -326,7 +328,7 @@ launcher.setPower(0);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
-  }else if(currentTime<23 && currentTime>18){
+  }else if(currentTime<27 && currentTime>18){
     tauA=func(deltaTicksLBC,729.0/1000.0,1.35,2.5);
     kpposition=getkpvelandkppos(0.4,tauA,0);
     kpvelocity=getkpvelandkppos(0.4,tauA,1);
@@ -357,7 +359,7 @@ launcher.setPower(0);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
-  }else if(currentTime>24 && currentTime<29){
+  }else if(currentTime>27 && currentTime<29){
     tauA=func(deltaTicksLD,2.0/3.0,1.0,1.5);
     kpposition=getkpvelandkppos(0.67,tauA,0);
     kpvelocity=getkpvelandkppos(0.67,tauA,1);
