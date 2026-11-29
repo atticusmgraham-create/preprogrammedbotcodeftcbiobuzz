@@ -15,9 +15,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-@Autonomous(name="shootandparkred", group="StarterBot")
+@Autonomous(name="shootandparkblue", group="StarterBot")
 //@Disabled
-public class shootandparkred extends OpMode
+public class shootandparkblue extends OpMode
 {
 private ElapsedTime timer= new ElapsedTime();
 public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -85,14 +85,14 @@ double kpvelocityB=0.0;
 double tauB=0.0;
 double kppositionC=0.0;
 double kpvelocityC=0.0;
-double targetpos=-500/TICKS_PER_METER;
-double targetposA=500/TICKS_PER_METER;
-double targetposB=-500/TICKS_PER_METER;
-double targetposAB=500/TICKS_PER_METER;
-double targetposBC=-1000/TICKS_PER_METER;
-double targetposABC=1000/TICKS_PER_METER;
-double targetposABD=-500/TICKS_PER_METER;
-double targetposAD=500/TICKS_PER_METER;
+double targetpos=-1630/TICKS_PER_METER;
+double targetposA=1630/TICKS_PER_METER;
+double targetposB=-1208/TICKS_PER_METER;
+double targetposAB=1208/TICKS_PER_METER;
+double targetposBC=-3419/TICKS_PER_METER;
+double targetposABC=3419/TICKS_PER_METER;
+double targetposABD=-543/TICKS_PER_METER;
+double targetposAD=543/TICKS_PER_METER;
 double tauC=0.0;
 double kppositionD=0.0;
 double kpvelocityD=0.0;
@@ -215,10 +215,10 @@ double deltaTicksR = targetposA-RcurrentTicks;
 double deltaTicksL = targetpos-LcurrentTicks;
 double deltaTicksRA = targetpos-RcurrentTicksA;
 double deltaTicksLA = targetposA-LcurrentTicksA;
-double deltaTicksRD = targetposA-RcurrentTicks;
-double deltaTicksLD = targetpos-LcurrentTicks;
-double deltaTicksRAD = targetpos-RcurrentTicksA;
-double deltaTicksLAD = targetposA-LcurrentTicksA;
+double deltaTicksRD = targetposAD-RcurrentTicks;
+double deltaTicksLD = targetposABD-LcurrentTicks;
+double deltaTicksRAD = targetposABD-RcurrentTicksA;
+double deltaTicksLAD = targetposAD-LcurrentTicksA;
 double deltaTicksRact = RcurrentTicks-prevTicksR;
 double deltaTicksLact = LcurrentTicks-prevTicksL;
 double deltaTicksRAact = RcurrentTicksA-prevTicksRA;
@@ -258,7 +258,7 @@ double manualVelocityLBC = deltaTicksLB / deltaTime; // Ticks per second
 double manualVelocityRBC = deltaTicksRB / deltaTime; // Ticks per second
 double manualVelocityLABC = deltaTicksLAB / deltaTime; // Ticks per second
 double manualVelocityRABC = deltaTicksRAB / deltaTime; // Ticks per second
-if(currentTime<5){
+if(currentTime<6){
   rightIntakeServo.setPower(1);
   launch();
 }
