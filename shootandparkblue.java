@@ -15,9 +15,9 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
-@Autonomous(name="shootandparkblue", group="StarterBot")
+@Autonomous(name="shootandparkred", group="StarterBot")
 //@Disabled
-public class shootandparkblue extends OpMode
+public class shootandparkred extends OpMode
 {
 private ElapsedTime timer= new ElapsedTime();
 public final int LAUNCHER_TARGET_VELOCITY = 1250;
@@ -91,6 +91,8 @@ double targetposB=-500/TICKS_PER_METER;
 double targetposAB=500/TICKS_PER_METER;
 double targetposBC=-1000/TICKS_PER_METER;
 double targetposABC=1000/TICKS_PER_METER;
+double targetposABD=-500/TICKS_PER_METER;
+double targetposAD=500/TICKS_PER_METER;
 double tauC=0.0;
 double kppositionD=0.0;
 double kpvelocityD=0.0;
@@ -213,6 +215,10 @@ double deltaTicksR = targetposA-RcurrentTicks;
 double deltaTicksL = targetpos-LcurrentTicks;
 double deltaTicksRA = targetpos-RcurrentTicksA;
 double deltaTicksLA = targetposA-LcurrentTicksA;
+double deltaTicksRD = targetposA-RcurrentTicks;
+double deltaTicksLD = targetpos-LcurrentTicks;
+double deltaTicksRAD = targetpos-RcurrentTicksA;
+double deltaTicksLAD = targetposA-LcurrentTicksA;
 double deltaTicksRact = RcurrentTicks-prevTicksR;
 double deltaTicksLact = LcurrentTicks-prevTicksL;
 double deltaTicksRAact = RcurrentTicksA-prevTicksRA;
@@ -229,6 +235,10 @@ double manualVelocityL = deltaTicksL / deltaTime; // Ticks per second
 double manualVelocityR = deltaTicksR / deltaTime; // Ticks per second
 double manualVelocityLA = deltaTicksLA / deltaTime; // Ticks per second
 double manualVelocityRA = deltaTicksRA / deltaTime; // Ticks per second
+double manualVelocityLD = deltaTicksLD / deltaTime; // Ticks per second
+double manualVelocityRD = deltaTicksRD / deltaTime; // Ticks per second
+double manualVelocityLAD = deltaTicksLAD / deltaTime; // Ticks per second
+double manualVelocityRAD = deltaTicksRAD / deltaTime; // Ticks per second
 double manualVelocityX = deltaTicksxodom / deltaTime; // Ticks per second
 double manualVelocityY= deltaTicksyodom / deltaTime; // Ticks per second
 double deltaTicksRB = targetposB-RcurrentTicks;
@@ -346,7 +356,42 @@ launcher.setPower(0);
     leftDrive.setPower(power);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
-    rightDriveA.setPower(powerC);    
+    rightDriveA.setPower(powerC);
+  }else if(currentTime>24 && currentTime<29){
+    tauA=func(deltaTicksLD,2.0/3.0,1.0,1.5);
+    kpposition=getkpvelandkppos(0.67,tauA,0);
+    kpvelocity=getkpvelandkppos(0.67,tauA,1);
+    kpodom=(kpvelocity/4)-kpposition;
+    tauB=func(deltaTicksRD,2.0/3.0,1.0,1.5);
+    kppositionB=getkpvelandkppos(0.67,tauB,0);
+    kpvelocityB=getkpvelandkppos(0.67,tauB,1);
+    tauC=func(deltaTicksLAD,2.0/3.0,1.0,1.5);
+    kppositionC=getkpvelandkppos(0.67,tauC,0);
+    kpvelocityC=getkpvelandkppos(0.67,tauC,1);
+    kpodomC=(kpvelocityC/4)-kppositionC;
+    tauD=func(deltaTicksRAD,2.0/3.0,1.0,1.5);
+    kppositionD=getkpvelandkppos(0.67,tauD,0);
+    kpvelocityD=getkpvelandkppos(0.67,tauD,1);
+    kpodomD=(kpvelocityD/4)-kppositionD;
+
+    pidoutput=uk(manualVelocityLact,kpposition,deltaTicksLD,manualVelocityLD,kpvelocity,0.67,0.0,0.0,0.07,1.00,kpodom,deltaTicksxodom,deltaTicksyodom);
+    pidoutputB=uk(manualVelocityRact,kppositionB,deltaTicksRD,manualVelocityRD,kpvelocityB,0.67,0.0,0.0,0.07,1.00,kpodomB,deltaTicksxodom,deltaTicksyodom);
+    pidoutputC=uk(manualVelocityLAact,kppositionC,deltaTicksLAD,manualVelocityLAD,kpvelocityC,0.67,0.0,0.0,0.07,1.00,kpodomC,deltaTicksxodom,deltaTicksyodom);
+    pidoutputD=uk(manualVelocityRAact,kppositionD,deltaTicksRAD,manualVelocityRAD,kpvelocityD,0.67,0.0,0.0,0.07,1.00,kpodomD,deltaTicksxodom,deltaTicksyodom);
+
+    power = Math.max(-1.0, Math.min(1.0, pidoutput / bv));  
+    powerB = Math.max(-1.0, Math.min(1.0, pidoutputB / bv));  
+    powerA = Math.max(-1.0, Math.min(1.0, pidoutputC / bv));  
+    powerC = Math.max(-1.0, Math.min(1.0, pidoutputD / bv));
+    leftDrive.setPower(power);
+    leftDriveA.setPower(powerA);
+    rightDrive.setPower(powerB);
+    rightDriveA.setPower(powerC);
+  }else if(currentTime==30){
+    leftDrive.setPower(0);
+    leftDriveA.setPower(0);
+    rightDrive.setPower(0);
+    rightDriveA.setPower(0);
   }else{
 
     leftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
