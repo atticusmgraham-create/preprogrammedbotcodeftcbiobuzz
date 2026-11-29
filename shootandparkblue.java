@@ -254,10 +254,10 @@ double deltaTicksRBC = targetposBC-RcurrentTicks;
 double deltaTicksLBC = targetposBC-LcurrentTicks;
 double deltaTicksRABC = targetposABC-RcurrentTicksA;
 double deltaTicksLABC = targetposABC-LcurrentTicksA;
-double manualVelocityLBC = deltaTicksLB / deltaTime; // Ticks per second
-double manualVelocityRBC = deltaTicksRB / deltaTime; // Ticks per second
-double manualVelocityLABC = deltaTicksLAB / deltaTime; // Ticks per second
-double manualVelocityRABC = deltaTicksRAB / deltaTime; // Ticks per second
+double manualVelocityLBC = deltaTicksLBC / deltaTime; // Ticks per second
+double manualVelocityRBC = deltaTicksRBC / deltaTime; // Ticks per second
+double manualVelocityLABC = deltaTicksLABC / deltaTime; // Ticks per second
+double manualVelocityRABC = deltaTicksRABC / deltaTime; // Ticks per second
 if(currentTime<6){
   rightIntakeServo.setPower(1);
   launch();
