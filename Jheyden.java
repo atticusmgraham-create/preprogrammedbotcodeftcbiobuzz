@@ -238,7 +238,36 @@ public void stop() {
 void arcadeDrive(double forward, double side, double rotate) {
 double leftpower=0.0;
 double rightpower=0.0;
-
+double leftpower=0.0;
+double rightpower=0.0;
+double rightpowerA=0.0;
+double leftpowerA=0.0;
+rightpower=side+forward+rotate;
+rightpowerA=side-forward-rotate;
+leftpower=side-forward+rotate;
+leftpowerA=side+forward-rotate;
+//if (rotate!=0){
+//  leftpower=rotate;
+//  rightpower=-rotate;
+//  leftDrive.setPower();
+//  rightDrive.setPower(rightpowerA);
+//  leftDriveA.setPower(-leftpower);
+ // rightDriveA.setPower(rightpower);
+//}else if (rotate==0){
+//  if(forward!=0 && side==0){
+//  leftpower=forward;
+//  rightpower=forward;
+//  leftDrive.setPower(-rightpower);
+ // rightDrive.setPower(leftpower);
+ // leftDriveA.setPower(leftpower);
+ // rightDriveA.setPower(-rightpower);
+//  }else if(side!=0 && forward==0){
+//  leftpower=side;
+ // rightpower=-side;
+  leftDrive.setPower(leftpower);
+  rightDrive.setPower(leftpowerA);
+  leftDriveA.setPower(rightpowerA);
+  rightDriveA.setPower(rightpower);
 
 
 }
