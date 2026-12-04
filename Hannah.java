@@ -238,48 +238,54 @@ public void stop() {
 void arcadeDrive(double forward, double side, double rotate) {
 double leftpower=0.0;
 double rightpower=0.0;
-if (rotate!=0){
-  leftpower=rotate;
-  rightpower=-rotate;
-  leftDrive.setPower(rightpower);
-  rightDrive.setPower(leftpower);
-  leftDriveA.setPower(-leftpower);
-  rightDriveA.setPower(-rightpower);
-}else if (rotate==0){
-  if(forward!=0 && side==0){
-  leftpower=forward;
-  rightpower=forward;
-  leftDrive.setPower(-rightpower);
-  rightDrive.setPower(leftpower);
-  leftDriveA.setPower(leftpower);
-  rightDriveA.setPower(-rightpower);
-  }else if(side!=0 && forward==0){
-  leftpower=side;
-  rightpower=-side;
+double rightpowerA=0.0;
+double leftpowerA=0.0;
+rightpower=side+forward+rotate;
+rightpowerA=side-forward-rotate;
+leftpower=side-forward+rotate;
+leftpowerA=side+forward-rotate;
+//if (rotate!=0){
+//  leftpower=rotate;
+//  rightpower=-rotate;
+//  leftDrive.setPower(rightpower);
+//  rightDrive.setPower(leftpower);
+//  leftDriveA.setPower(-leftpower);
+ // rightDriveA.setPower(-rightpower);
+//}else if (rotate==0){
+//  if(forward!=0 && side==0){
+//  leftpower=forward;
+//  rightpower=forward;
+//  leftDrive.setPower(-rightpower);
+ // rightDrive.setPower(leftpower);
+ // leftDriveA.setPower(leftpower);
+ // rightDriveA.setPower(-rightpower);
+//  }else if(side!=0 && forward==0){
+//  leftpower=side;
+ // rightpower=-side;
   leftDrive.setPower(leftpower);
-  rightDrive.setPower(leftpower);
-  leftDriveA.setPower(rightpower);
+  rightDrive.setPower(leftpowerA);
+  leftDriveA.setPower(rightpowerA);
   rightDriveA.setPower(rightpower);
-  }else if(side!=0 && forward!=0){
-    leftpower=-side;
-    if(forward<0){
-        leftDrive.setPower(-leftpower);
-        rightDrive.setPower(0);
-        leftDriveA.setPower(leftpower);
-        rightDriveA.setPower(0);
-    }else if(forward>0){
-        leftDrive.setPower(0);
-        rightDrive.setPower(-leftpower);
-        leftDriveA.setPower(0);
-        rightDriveA.setPower(leftpower);
-    }
+ // }else if(side!=0 && forward!=0){
+  //  leftpower=-side;
+   // if(forward<0){
+    //    leftDrive.setPower(-leftpower);
+    //    rightDrive.setPower(0);
+     //   leftDriveA.setPower(leftpower);
+     //   rightDriveA.setPower(0);
+   // }else if(forward>0){
+    //    leftDrive.setPower(0);
+    //    rightDrive.setPower(-leftpower);
+     //   leftDriveA.setPower(0);
+      //  rightDriveA.setPower(leftpower);
+    //}
   }
-}else{
-leftDrive.setPower(0);
-rightDrive.setPower(0);
-leftDriveA.setPower(0);
-rightDriveA.setPower(0);
-}
+//}else{
+//leftDrive.setPower(0);
+//rightDrive.setPower(0);
+//leftDriveA.setPower(0);
+//rightDriveA.setPower(0);
+//}
 
 
 }
