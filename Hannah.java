@@ -247,10 +247,10 @@ leftpowerA=side+forward-rotate;
 //if (rotate!=0){
 //  leftpower=rotate;
 //  rightpower=-rotate;
-//  leftDrive.setPower(rightpower);
-//  rightDrive.setPower(leftpower);
+//  leftDrive.setPower();
+//  rightDrive.setPower(rightpowerA);
 //  leftDriveA.setPower(-leftpower);
- // rightDriveA.setPower(-rightpower);
+ // rightDriveA.setPower(rightpower);
 //}else if (rotate==0){
 //  if(forward!=0 && side==0){
 //  leftpower=forward;
