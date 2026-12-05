@@ -200,7 +200,7 @@ public void init_loop() {
 */
 @Override
 public void start() {
-   
+   timer.reset();
 }
 @Override
 public void loop() {
