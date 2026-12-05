@@ -33,7 +33,6 @@ private DcMotor intake = null;
 private CRServo leftIntakeServo = null;
 private CRServo rightIntakeServo = null;
 private CRServo windmillServo = null;
-boolean started=false;
 static final double WHEEL_DIAMETER_M = 0.096; // 96 mm goBILDA wheels
 static final double TRACK_WIDTH_M = 0.398; // ~398 mm center-to-center wheel width
 static final double TURNING_RADIUS_M = TRACK_WIDTH_M / 2.0; // r = 0.199 m
