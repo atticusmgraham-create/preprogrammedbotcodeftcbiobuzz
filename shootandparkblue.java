@@ -258,7 +258,11 @@ double manualVelocityLBC = deltaTicksLBC / deltaTime; // Ticks per second
 double manualVelocityRBC = deltaTicksRBC / deltaTime; // Ticks per second
 double manualVelocityLABC = deltaTicksLABC / deltaTime; // Ticks per second
 double manualVelocityRABC = deltaTicksRABC / deltaTime; // Ticks per second
-if(currentTime<5){
+if(currentTime<2){
+  rightIntakeServo.setPower(0);
+  launch();
+}
+if(currentTime<7 && currentTime>2){
   rightIntakeServo.setPower(1);
   launch();
 }
