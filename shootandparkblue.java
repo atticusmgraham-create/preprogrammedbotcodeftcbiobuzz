@@ -262,7 +262,7 @@ if(currentTime<2){
   rightIntakeServo.setPower(0);
   launch();
 }
-if(currentTime<7 && currentTime>2){
+if(currentTime<9 && currentTime>2){
   rightIntakeServo.setPower(1);
   launch();
 }
@@ -299,7 +299,7 @@ launcher.setPower(0);
     leftDriveA.setPower(powerA);
     rightDrive.setPower(powerB);
     rightDriveA.setPower(powerC);
-  }else if(currentTime>7 && currentTime<11){
+  }else if(currentTime>9 && currentTime<11){
 
     rightIntakeServo.setPower(0);
     tauA=func(deltaTicksLB,729.0/1000.0,1.35,2.5);
