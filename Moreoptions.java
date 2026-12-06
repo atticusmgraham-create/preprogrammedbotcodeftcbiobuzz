@@ -238,8 +238,6 @@ public void stop() {
 void arcadeDrive(double forward, double side, double rotate) {
 double leftpower=0.0;
 double rightpower=0.0;
-double leftpower=0.0;
-double rightpower=0.0;
 double rightpowerA=0.0;
 double leftpowerA=0.0;
 rightpower=side+forward+rotate;
