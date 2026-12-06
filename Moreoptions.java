@@ -262,7 +262,7 @@ leftpowerA=side+forward-rotate;
 //  }else if(side!=0 && forward==0){
 //  leftpower=side;
  // rightpower=-side;
-  if(Math.abs(forward)<0.2 || Math.abs(side)<0.2){
+  if(Math.abs(forward)<0.2 && Math.abs(side)<0.2){
       leftDrive.setPower(0);
       rightDrive.setPower(0);
       leftDriveA.setPower(0);
