@@ -53,7 +53,7 @@ final double TICKS_TO_MOTOR_RAD = (2.0 * Math.PI) / (537.7 / 19.2);
 // 3. Example target inputs in METERS (replace with your motion profile or setpoint)
 
 // Convert meter targets to bare-motor radians
-
+// mabye use approximations and read encoders faster instead of get current positions
 double motorpowerL=0.0;
 double motorpowerR=0.0;
 double motorpowerLA=0.0;
